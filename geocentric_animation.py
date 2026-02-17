@@ -1,5 +1,5 @@
-import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation
+import matplotlib.pyplot as plt # type: ignore
+from matplotlib.animation import FuncAnimation # type: ignore
 import datetime
 from celestial_body import planets
 
@@ -10,19 +10,19 @@ def animate_geocentric_solar_system():
         ax_geo_anim.clear()
         date = datetime.date(2025, 1, 1) + datetime.timedelta(days=frame)
         
-        # erde ist im Zentrum
-        ax_geo_anim.plot(0, 0, 'o', color='blue', markersize=10, label='Erde')
-        erde_x, erde_y = planets['Erde'].get_position_2d(date)
+        # Earth is at the center
+        ax_geo_anim.plot(0, 0, 'o', color='blue', markersize=10, label='Earth')
+        earth_x, earth_y = planets['Earth'].get_position_2d(date)
 
-        # Plan andere Planeten
+        # Plot other bodies
         for name, planet in planets.items():
-            if name == 'Erde' or planet.radius > 2: # Innere Planeten + sonne
+            if name == 'Earth' or planet.radius > 2: # Inner planets + Sun
                 continue
             helio_x, helio_y = planet.get_position_2d(date)
-            ax_geo_anim.plot(helio_x - erde_x, helio_y - erde_y, 'o', color=planet.color, markersize=8, label=name)
+            ax_geo_anim.plot(helio_x - earth_x, helio_y - earth_y, 'o', color=planet.color, markersize=8, label=name)
         
-        # Plaziere die Sonne 
-        ax_geo_anim.plot(-erde_x, -erde_y, 'o', color='yellow', markersize=12, label='Sonne')
+        # Plot Sun
+        ax_geo_anim.plot(-earth_x, -earth_y, 'o', color='yellow', markersize=12, label='Sun')
 
         ax_geo_anim.set_aspect('equal')
         ax_geo_anim.set_xlim(-2, 2)
